@@ -1,0 +1,28 @@
+name: "Telepresence quick start"
+on:
+  push:
+  pull_request:
+    branches:
+      - master
+
+jobs:
+  integration-tests:
+    name: Run integration tests
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@v3
+        with:
+          go-version: '^1.20.3'
+      - name: Create k8s/kind cluster
+        run: |
+          go install github.com/k8s-school/k8s-toolbox@v1.0.0-rc1
+          k8s-toolbox create -s
+          k8s-toolbox install kubectl
+          k8s-toolbox install telepresence
+      - name: Launch example
+        run: |
+          ./run.sh
