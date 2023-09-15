@@ -23,6 +23,9 @@ jobs:
           k8s-toolbox create -s
           k8s-toolbox install kubectl
           k8s-toolbox install telepresence
+      - name: Connect telepresence to k8s
+        run: |
+          ./telepresence_connect.sh
       - name: Install application on k8s
         run: |
           ./install_on_k8s.sh
