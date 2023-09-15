@@ -17,4 +17,5 @@ git checkout 769fc34fba
 kubectl apply -f "$APP_DIR"/k8s-config/edgey-corp-web-app-no-mapping.yaml
 kubectl wait --for=condition=available --timeout=600s deployment/verylargejavaservice
 
+curl -s http://verylargejavaservice.default:8080/
 curl -s http://verylargejavaservice.default:8080/ | grep "Welcome to the EdgyCorp WebApp"
