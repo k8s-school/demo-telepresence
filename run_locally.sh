@@ -17,6 +17,22 @@ curl localhost:3000/color
 # Route traffic from the cluster to your local application
 telepresence intercept dataprocessingservice --port 3000
 
+echo "Edit source code locally"
 COLOR="purple"
 sed -i 's/var color string = "green"/var color string = "$COLOR"/' "$APP_DIR"/DataProcessingService/main.go
+
+echo "Wait for service to be reachable"
+attempt_counter=0
+max_attempts=6
+until $(curl --output /dev/null --silent --head --fail http://localhost:3000/color); do
+    if [ ${attempt_counter} -eq ${max_attempts} ];then
+      echo "Max attempts reached"
+      exit 1
+    fi
+
+    printf '.'
+    attempt_counter=$(($attempt_counter+1))
+    sleep 10
+done
+
 curl -s localhost:3000/color  | grep "$COLOR"
