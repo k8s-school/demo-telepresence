@@ -21,6 +21,9 @@ echo "Edit source code locally"
 COLOR="purple"
 sed -i 's/var color string = "green"/var color string = "$COLOR"/' "$APP_DIR"/DataProcessingService/main.go
 
+echo "Wait for service to be rebuild and relaunched"
+sleep 20
+
 echo "Wait for service to be reachable"
 attempt_counter=0
 max_attempts=6
