@@ -20,5 +20,16 @@ kubectl wait --for=condition=available --timeout=600s deployment/verylargejavase
 echo "List services after telepresence connect"
 telepresence list
 
-echo "Wait for service to be available"
-curl  -X GET --retry 5 --retry-connrefused --retry-delay 15 http://verylargejavaservice.default:8080/
+echo "Wait for service to be reachable"
+attempt_counter=0
+max_attempts=6
+until $(curl --output /dev/null --silent --head --fail http://verylargejavaservice.default:8080); do
+    if [ ${attempt_counter} -eq ${max_attempts} ];then
+      echo "Max attempts reached"
+      exit 1
+    fi
+
+    printf '.'
+    attempt_counter=$(($attempt_counter+1))
+    sleep 10
+done
