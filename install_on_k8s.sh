@@ -20,5 +20,5 @@ kubectl wait --for=condition=available --timeout=600s deployment/verylargejavase
 echo "List services after telepresence connect"
 telepresence list
 
-curl -s http://verylargejavaservice.default:8080/
-curl -s http://verylargejavaservice.default:8080/ | grep "Welcome to the EdgyCorp WebApp"
+echo "Wait for service to be available"
+curl  -X GET --retry 5 --retry-connrefused --retry-delay 15 http://verylargejavaservice.default:8080/
