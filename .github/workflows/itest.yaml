@@ -23,6 +23,9 @@ jobs:
           k8s-toolbox create -s
           k8s-toolbox install kubectl
           k8s-toolbox install telepresence
-      - name: Launch example
+      - name: Install application on k8s
         run: |
-          ./run.sh
+          ./install_on_k8s.sh
+      - name: Run application on workstation
+        run: |
+          ./run_locally.sh
