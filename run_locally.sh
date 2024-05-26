@@ -6,6 +6,9 @@ DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null 2>&1 && pwd )"
 
 APP_DIR="$DIR/edgey-corp-go"
 
+echo "Access remote service locally"
+curl  --silent  --fail http://dataprocessingservice.default:3000/color
+
 # Run application locally
 cd "$APP_DIR"/DataProcessingService
 go install github.com/pilu/fresh@master
@@ -38,4 +41,8 @@ until $(curl --output /dev/null --silent --head --fail http://localhost:3000/col
     sleep 10
 done
 
+echo "Access local service"
 curl -s localhost:3000/color  | grep "$COLOR"
+
+echo "Access local service through k8s"
+curl  --silent  --fail http://dataprocessingservice.default:3000/color

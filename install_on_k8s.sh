@@ -33,3 +33,6 @@ until $(curl --output /dev/null --silent --head --fail http://verylargejavaservi
     attempt_counter=$(($attempt_counter+1))
     sleep 10
 done
+
+echo "Access locally to remote service"
+curl  --silent  --fail http://verylargejavaservice.default:8080
